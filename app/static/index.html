@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI 智能客服工作台</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">AI</div>
+          <div>
+            <h1>智能客服工作台</h1>
+            <p id="healthText">服务检测中</p>
+          </div>
+        </div>
+
+        <section class="panel">
+          <h2>会话</h2>
+          <label>
+            用户
+            <input id="userId" value="user_001" />
+          </label>
+          <label>
+            会话
+            <input id="sessionId" value="session_001" />
+          </label>
+          <div class="button-row">
+            <button id="clearMemoryBtn" title="清除当前会话记忆">⟲</button>
+            <button id="newSessionBtn" title="创建新会话">＋</button>
+          </div>
+        </section>
+
+        <section class="panel compact">
+          <h2>知识库</h2>
+          <div class="metric">
+            <span>文档</span>
+            <strong id="docCount">-</strong>
+          </div>
+          <div class="metric">
+            <span>切片</span>
+            <strong id="chunkCount">-</strong>
+          </div>
+          <button id="rebuildKnowledgeBtn">重建索引</button>
+        </section>
+      </aside>
+
+      <main class="chat">
+        <header class="topbar">
+          <div>
+            <h2>Agent 对话</h2>
+            <p>自动判断是否查询政策、订单、物流或创建工单</p>
+          </div>
+          <button id="refreshBtn" title="刷新右侧数据">↻</button>
+        </header>
+
+        <div id="messages" class="messages"></div>
+
+        <form id="chatForm" class="composer">
+          <textarea id="messageInput" rows="3" placeholder="输入客户问题，例如：订单ORD2024071501现在到哪了？"></textarea>
+          <button type="submit">发送</button>
+        </form>
+      </main>
+
+      <aside class="workspace">
+        <section class="panel">
+          <h2>订单查询</h2>
+          <div class="inline-form">
+            <input id="orderId" value="ORD2024071501" />
+            <button id="queryOrderBtn">查询</button>
+          </div>
+          <pre id="orderResult" class="result-box">等待查询</pre>
+        </section>
+
+        <section class="panel">
+          <h2>工单</h2>
+          <div class="inline-form">
+            <select id="ticketStatus">
+              <option value="">全部</option>
+              <option value="OPEN">OPEN</option>
+              <option value="IN_PROGRESS">IN_PROGRESS</option>
+              <option value="RESOLVED">RESOLVED</option>
+              <option value="CLOSED">CLOSED</option>
+            </select>
+            <button id="loadTicketsBtn">加载</button>
+          </div>
+          <div id="tickets" class="tickets"></div>
+        </section>
+
+        <section class="panel">
+          <h2>最近工具调用</h2>
+          <div id="toolTrace" class="tool-trace">暂无</div>
+        </section>
+
+        <section class="panel">
+          <h2>知识来源</h2>
+          <div id="sources" class="sources"></div>
+        </section>
+      </aside>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
